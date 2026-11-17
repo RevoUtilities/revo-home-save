@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { site } from "../../config/site";
 import { Brand } from "./brand";
@@ -11,32 +11,87 @@ const navigation = [
 	["FAQs", "faqs"],
 ] as const;
 
+let supportsDisplayTransition: boolean | undefined;
+function canTransitionDisplay() {
+	if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+	if (
+		typeof window === "undefined" ||
+		!window.CSS?.supports?.("transition-behavior", "allow-discrete") ||
+		!document.body
+	) {
+		return false;
+	}
+	const probe = document.createElement("div");
+	probe.style.cssText =
+		"transition: display 1s allow-discrete !important; display: block;";
+	document.body.appendChild(probe);
+	getComputedStyle(probe).display;
+	probe.style.display = "none";
+	supportsDisplayTransition = getComputedStyle(probe).display === "block";
+	probe.remove();
+	return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+	return (
+		typeof window !== "undefined" &&
+		Boolean(window.CSS?.supports?.("overlay", "auto")) &&
+		canTransitionDisplay()
+	);
+}
+
 export function SiteHeader() {
 	const [open, setOpen] = useState(false);
 	const toggle = useRef<HTMLButtonElement>(null);
+	const dialogRef = useRef<HTMLDialogElement>(null);
 	const progressRef = useRef<HTMLDivElement>(null);
 	const navRef = useRef<HTMLElement>(null);
 
-	function close() {
-		setOpen(false);
+	function openMenu() {
+		const dialog = dialogRef.current;
+		if (!dialog || dialog.open) return;
+		dialog.removeAttribute("data-closing");
+		dialog.showModal();
+		setOpen(true);
 	}
 
-	useEffect(() => {
-		if (!open) return;
-		const handleEscape = (event: KeyboardEvent) => {
-			if (event.key === "Escape") {
-				setOpen(false);
-				toggle.current?.focus();
+	async function closeMenu() {
+		const dialog = dialogRef.current;
+		if (!dialog || !dialog.open) {
+			setOpen(false);
+			return;
+		}
+		if (!supportsTopLayerExit()) {
+			dialog.setAttribute("data-closing", "");
+			const animations = dialog.getAnimations({ subtree: true });
+			if (animations.length > 0) {
+				await Promise.race([
+					Promise.allSettled(animations.map((a) => a.finished)),
+					new Promise((r) => setTimeout(r, 400)),
+				]);
 			}
-		};
-		document.addEventListener("keydown", handleEscape);
-		return () => document.removeEventListener("keydown", handleEscape);
-	}, [open]);
+			if (!dialog.hasAttribute("data-closing")) return;
+			dialog.removeAttribute("data-closing");
+		}
+		dialog.close();
+		setOpen(false);
+	}
 
 	useEffect(() => {
 		if (typeof window === "undefined" || typeof CSS === "undefined") return;
 
 		const cleanups: Array<() => void> = [];
+
+		// Close modal menu if viewport crosses desktop breakpoint (>1100px)
+		const mq = window.matchMedia("(min-width: 1101px)");
+		const handleBreakpoint = (e: MediaQueryListEvent) => {
+			if (e.matches && dialogRef.current?.open) {
+				dialogRef.current.close();
+				setOpen(false);
+			}
+		};
+		mq.addEventListener("change", handleBreakpoint);
+		cleanups.push(() => mq.removeEventListener("change", handleBreakpoint));
 
 		// 1. Scroll progress bar fallback for browsers without animation-timeline: scroll()
 		if (
@@ -165,7 +220,9 @@ export function SiteHeader() {
 				<Link
 					to="/"
 					className="brand"
-					onClick={close}
+					onClick={() => {
+						if (open) closeMenu();
+					}}
 					aria-label="REVO Home Save home"
 				>
 					<Brand />
@@ -192,29 +249,84 @@ export function SiteHeader() {
 					aria-expanded={open}
 					aria-controls="mobile-navigation"
 					aria-label={open ? "Close navigation" : "Open navigation"}
-					onClick={() => setOpen(!open)}
+					onClick={() => (open ? closeMenu() : openMenu())}
 				>
 					{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
 				</button>
 			</div>
-			<nav
+
+			<dialog
+				ref={dialogRef}
 				id="mobile-navigation"
+				className="mobile-menu-dialog"
 				aria-label="Mobile navigation"
-				className="mobile-nav"
-				hidden={!open}
+				onCancel={(event) => {
+					if (event.cancelable) {
+						event.preventDefault();
+						closeMenu();
+					} else {
+						setOpen(false);
+					}
+				}}
+				onClose={() => setOpen(false)}
 			>
-				{navigation.map(([label, id]) => (
-					<a key={id} href={`#${id}`} onClick={close}>
-						{label}
-					</a>
-				))}
-				<a href={site.links.revo} rel="noopener">
-					REVO Utilities <ArrowUpRight size={16} aria-hidden="true" />
-				</a>
-				<Link className="button lime" to="/" hash="routes" onClick={close}>
-					Explore the opportunity
-				</Link>
-			</nav>
+				<div className="mobile-menu-sheet">
+					<div className="mobile-menu-header">
+						<Link
+							to="/"
+							className="brand"
+							onClick={closeMenu}
+							aria-label="REVO Home Save home"
+						>
+							<Brand />
+						</Link>
+						<button
+							type="button"
+							className="menu-toggle"
+							aria-label="Close navigation"
+							onClick={closeMenu}
+						>
+							<X aria-hidden="true" />
+						</button>
+					</div>
+
+					<nav aria-label="Mobile navigation" className="mobile-menu-body">
+						<p className="eyebrow">NAVIGATION</p>
+						<div className="mobile-menu-links">
+							{navigation.map(([label, id], index) => (
+								<a
+									key={id}
+									href={`#${id}`}
+									className="mobile-nav-item"
+									onClick={closeMenu}
+								>
+									<span className="mobile-nav-num">0{index + 1}</span>
+									<span className="mobile-nav-label">{label}</span>
+									<ArrowRight size={18} aria-hidden="true" />
+								</a>
+							))}
+						</div>
+						<Link
+							className="button lime full mobile-menu-cta"
+							to="/"
+							hash="routes"
+							onClick={closeMenu}
+						>
+							Explore the opportunity{" "}
+							<ArrowRight size={18} aria-hidden="true" />
+						</Link>
+					</nav>
+
+					<div className="mobile-menu-footer">
+						<p className="mobile-partner-note">
+							In partnership with{" "}
+							<a href={site.links.revo} rel="noopener">
+								Revo Utilities <ArrowUpRight size={15} aria-hidden="true" />
+							</a>
+						</p>
+					</div>
+				</div>
+			</dialog>
 		</header>
 	);
 }
