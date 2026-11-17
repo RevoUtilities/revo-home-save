@@ -12,9 +12,9 @@ export const Route = createRootRoute({
 	head: () => ({
 		meta: [
 			{ title: "REVO Home Save" },
-			{ name: "robots", content: "noindex,nofollow" },
 			{ charSet: "utf-8" },
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
+			{ name: "theme-color", content: "#f7f7f0" },
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },

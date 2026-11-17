@@ -8,19 +8,33 @@ import {
 } from "../components/opportunity/how-it-works";
 import { RouteOptions } from "../components/opportunity/route-options";
 import { publicPages, site } from "../config/site";
-import { seo } from "../lib/seo";
+import { homeStructuredData, seo } from "../lib/seo";
+
 export const Route = createFileRoute("/")({
-	head: () => seo(publicPages[0].title, site.description, "/"),
+	head: () => {
+		const baseSeo = seo(publicPages[0].title, site.description, "/");
+		return {
+			...baseSeo,
+			scripts: [
+				{
+					type: "application/ld+json",
+					children: JSON.stringify(homeStructuredData()),
+				},
+			],
+		};
+	},
 	component: Home,
 });
 function Home() {
 	return (
 		<>
 			<Hero />
-			<section className="editorial section">
+			<section className="editorial section" aria-labelledby="intro-title">
 				<div>
 					<p className="badge compact">A NEW DIRECTION</p>
-					<h2>An opportunity that starts with a conversation.</h2>
+					<h2 id="intro-title">
+						An opportunity that starts with a conversation.
+					</h2>
 					<p>
 						You might be exploring a secondary income, considering a new
 						business opportunity or simply curious about what comes next. Start

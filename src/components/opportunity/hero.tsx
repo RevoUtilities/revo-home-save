@@ -4,6 +4,7 @@ export function Hero() {
 		<section
 			className="hero section"
 			id="opportunity"
+			tabIndex={-1}
 			aria-labelledby="hero-title"
 		>
 			<div className="tile lime hero-main">
@@ -45,7 +46,7 @@ export function Hero() {
 						<h2>Two routes to explore</h2>
 						<span className="micro-label">AT A GLANCE</span>
 					</div>
-					<div className="route-flow">
+					<a className="route-flow" href="#route-partner">
 						<div className="flow-label">
 							<strong>01 · Partner</strong>
 						</div>
@@ -55,8 +56,8 @@ export function Hero() {
 							<ArrowRight size={18} aria-hidden="true" />
 							<span className="lime">Partner route</span>
 						</div>
-					</div>
-					<div className="route-flow neutral">
+					</a>
+					<a className="route-flow neutral" href="#route-connector">
 						<div className="flow-label">
 							<strong>02 · Connector</strong>
 						</div>
@@ -66,7 +67,7 @@ export function Hero() {
 							<ArrowRight size={18} aria-hidden="true" />
 							<span>Connector route</span>
 						</div>
-					</div>
+					</a>
 					<p className="flow-note">
 						Review the details for each route before deciding.
 					</p>

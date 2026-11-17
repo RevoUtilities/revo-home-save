@@ -10,12 +10,17 @@ const navigation = [
 	["How it works", "how-it-works"],
 	["FAQs", "faqs"],
 ] as const;
+
 export function SiteHeader() {
 	const [open, setOpen] = useState(false);
 	const toggle = useRef<HTMLButtonElement>(null);
+	const progressRef = useRef<HTMLDivElement>(null);
+	const navRef = useRef<HTMLElement>(null);
+
 	function close() {
 		setOpen(false);
 	}
+
 	useEffect(() => {
 		if (!open) return;
 		const handleEscape = (event: KeyboardEvent) => {
@@ -27,8 +32,135 @@ export function SiteHeader() {
 		document.addEventListener("keydown", handleEscape);
 		return () => document.removeEventListener("keydown", handleEscape);
 	}, [open]);
+
+	useEffect(() => {
+		if (typeof window === "undefined" || typeof CSS === "undefined") return;
+
+		const cleanups: Array<() => void> = [];
+
+		// 1. Scroll progress bar fallback for browsers without animation-timeline: scroll()
+		if (
+			!CSS.supports("animation-timeline", "scroll()") &&
+			window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+		) {
+			const updateProgress = () => {
+				const progress = progressRef.current;
+				if (!progress) return;
+				const scrollable =
+					document.documentElement.scrollHeight - window.innerHeight;
+				const ratio =
+					scrollable > 0
+						? Math.min(1, Math.max(0, window.scrollY / scrollable))
+						: 0;
+				progress.style.transform = `scaleX(${ratio})`;
+			};
+			updateProgress();
+			window.addEventListener("scroll", updateProgress, { passive: true });
+			cleanups.push(() => window.removeEventListener("scroll", updateProgress));
+		}
+
+		// 2. Scrollspy: sync aria-current with native CSS :target-current or fallback to IntersectionObserver
+		const navEl = navRef.current;
+		if (navEl) {
+			const navLinks = Array.from(
+				navEl.querySelectorAll<HTMLAnchorElement>("a[data-section-link]"),
+			);
+			const supportsScrollTargetGroup =
+				CSS.supports("scroll-target-group: auto") &&
+				CSS.supports("selector(:target-current)");
+
+			if (supportsScrollTargetGroup) {
+				const styleEl = document.createElement("style");
+				styleEl.textContent = `.nav-section-links a:target-current { background: var(--pale); border-color: var(--ink); font-weight: 700; box-shadow: 2px 2px 0 var(--ink); text-decoration: none; }`;
+				document.head.appendChild(styleEl);
+				cleanups.push(() => styleEl.remove());
+
+				const syncAriaCurrent = () => {
+					const currentLink = navEl.querySelector("a:target-current");
+					for (const link of navLinks) {
+						if (link === currentLink) {
+							link.setAttribute("aria-current", "true");
+						} else {
+							link.removeAttribute("aria-current");
+						}
+					}
+				};
+				syncAriaCurrent();
+				document.addEventListener("scrollend", syncAriaCurrent, {
+					passive: true,
+				});
+				cleanups.push(() =>
+					document.removeEventListener("scrollend", syncAriaCurrent),
+				);
+			} else if ("IntersectionObserver" in window) {
+				const sections = navigation
+					.map(([, id]) => document.getElementById(id))
+					.filter((el): el is HTMLElement => el !== null);
+
+				const observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (entry.isIntersecting) {
+								const activeId = entry.target.getAttribute("id");
+								for (const link of navLinks) {
+									const isActive =
+										link.getAttribute("data-section-link") === activeId;
+									link.classList.toggle("target-current", isActive);
+									if (isActive) {
+										link.setAttribute("aria-current", "true");
+									} else {
+										link.removeAttribute("aria-current");
+									}
+								}
+							}
+						}
+					},
+					{ rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+				);
+
+				for (const section of sections) {
+					observer.observe(section);
+				}
+				cleanups.push(() => observer.disconnect());
+			}
+		}
+
+		// 3. View-timeline reveal fallback for browsers without native animation-timeline: view()
+		if (
+			!CSS.supports(
+				"(animation-timeline: view()) and (animation-range: entry)",
+			) &&
+			window.matchMedia("(prefers-reduced-motion: no-preference)").matches &&
+			"IntersectionObserver" in window
+		) {
+			const revealTargets =
+				document.querySelectorAll<HTMLElement>(".scroll-reveal");
+			const revealObserver = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						if (entry.isIntersecting) {
+							entry.target.classList.add("is-revealed");
+							revealObserver.unobserve(entry.target);
+						}
+					}
+				},
+				{ rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+			);
+			for (const el of revealTargets) {
+				el.classList.add("reveal-pending");
+				revealObserver.observe(el);
+			}
+			cleanups.push(() => revealObserver.disconnect());
+		}
+
+		return () => {
+			for (const fn of cleanups) fn();
+		};
+	}, []);
+
 	return (
 		<header className="site-header">
+			<div ref={progressRef} className="scroll-progress" aria-hidden="true" />
 			<div className="header-inner">
 				<Link
 					to="/"
@@ -38,17 +170,19 @@ export function SiteHeader() {
 				>
 					<Brand />
 				</Link>
-				<nav aria-label="Main navigation" className="desktop-nav">
-					{navigation.map(([label, id]) => (
-						<a key={id} href={`/#${id}`}>
-							{label}
-						</a>
-					))}
-					<a className="nav-external" href={site.links.revo}>
+				<nav ref={navRef} aria-label="Main navigation" className="desktop-nav">
+					<div className="nav-section-links">
+						{navigation.map(([label, id]) => (
+							<a key={id} href={`#${id}`} data-section-link={id}>
+								{label}
+							</a>
+						))}
+					</div>
+					<a className="nav-external" href={site.links.revo} rel="noopener">
 						REVO Utilities <ArrowUpRight size={15} aria-hidden="true" />
 					</a>
 				</nav>
-				<a className="button lime header-cta" href="/#routes">
+				<a className="button lime header-cta" href="#routes">
 					Explore the opportunity
 				</a>
 				<button
@@ -70,11 +204,11 @@ export function SiteHeader() {
 				hidden={!open}
 			>
 				{navigation.map(([label, id]) => (
-					<a key={id} href={`/#${id}`} onClick={close}>
+					<a key={id} href={`#${id}`} onClick={close}>
 						{label}
 					</a>
 				))}
-				<a href={site.links.revo}>
+				<a href={site.links.revo} rel="noopener">
 					REVO Utilities <ArrowUpRight size={16} aria-hidden="true" />
 				</a>
 				<Link className="button lime" to="/" hash="routes" onClick={close}>

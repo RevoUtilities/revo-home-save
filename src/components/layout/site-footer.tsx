@@ -22,10 +22,10 @@ export function SiteFooter() {
 							<a href="/#opportunity">The opportunity</a>
 							<a href="/#routes">Choose your route</a>
 							<a href="/#faqs">FAQs</a>
-							<a href={site.links.revo}>
+							<a href={site.links.revo} rel="noopener">
 								REVO Utilities <ArrowUpRight size={14} aria-hidden="true" />
 							</a>
-							<a href={site.links.subBroker}>
+							<a href={site.links.subBroker} rel="noopener">
 								Sub-broker partnerships{" "}
 								<ArrowUpRight size={14} aria-hidden="true" />
 							</a>

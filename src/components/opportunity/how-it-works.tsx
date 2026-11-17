@@ -14,6 +14,7 @@ export function HowItWorks() {
 	return (
 		<section
 			id="how-it-works"
+			tabIndex={-1}
 			className="section"
 			aria-labelledby="steps-title"
 		>
@@ -25,7 +26,7 @@ export function HowItWorks() {
 				{steps.map(([title, body, note], i) => {
 					const Icon = icons[i];
 					return (
-						<article className="tile step-card" key={title}>
+						<article className="tile step-card scroll-reveal" key={title}>
 							<div>
 								<span className="step-number">0{i + 1}</span>
 								<h3>{title}</h3>
@@ -40,7 +41,7 @@ export function HowItWorks() {
 				})}
 			</div>
 			<div className="info-grid">
-				<div className="tile pale registration-note">
+				<div className="tile pale registration-note scroll-reveal">
 					<div>
 						<p className="eyebrow">REGISTRATION</p>
 						<h3>Your registration stays with UW.</h3>
@@ -54,7 +55,7 @@ export function HowItWorks() {
 						<LockKeyhole size={24} aria-hidden="true" />
 					</span>
 				</div>
-				<div className="tile backlink-tile">
+				<div className="tile backlink-tile scroll-reveal">
 					<div>
 						<span className="micro-label">REVO UTILITIES</span>
 						<h3>Explore REVO Utilities</h3>
@@ -62,7 +63,7 @@ export function HowItWorks() {
 							Discover energy, water and telecoms services for UK businesses.
 						</p>
 					</div>
-					<a className="text-link" href={site.links.revo}>
+					<a className="text-link" href={site.links.revo} rel="noopener">
 						Visit REVO Utilities <ArrowUpRight size={18} aria-hidden="true" />
 					</a>
 				</div>
@@ -73,7 +74,7 @@ export function HowItWorks() {
 export function CommercialLink() {
 	return (
 		<section
-			className="tile commercial section"
+			className="tile commercial section scroll-reveal"
 			aria-labelledby="commercial-title"
 		>
 			<div>
@@ -86,7 +87,7 @@ export function CommercialLink() {
 					for people who support businesses with utilities and cost reduction.
 				</p>
 			</div>
-			<a className="button" href={site.links.subBroker}>
+			<a className="button" href={site.links.subBroker} rel="noopener">
 				Explore sub-broker partnerships{" "}
 				<ArrowUpRight size={18} aria-hidden="true" />
 			</a>
@@ -95,7 +96,10 @@ export function CommercialLink() {
 }
 export function ClosingCallToAction() {
 	return (
-		<section className="tile dark closing" aria-labelledby="closing-title">
+		<section
+			className="tile dark closing scroll-reveal"
+			aria-labelledby="closing-title"
+		>
 			<span className="badge dark-badge">
 				<span className="dot" />
 				YOUR NEXT STEP

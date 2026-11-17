@@ -3,7 +3,12 @@ import { site } from "../../config/site";
 import { reviewItems, routes } from "../../content/opportunity";
 export function RouteOptions() {
 	return (
-		<section id="routes" className="section" aria-labelledby="routes-title">
+		<section
+			id="routes"
+			tabIndex={-1}
+			className="section"
+			aria-labelledby="routes-title"
+		>
 			<div className="section-heading ruled">
 				<div>
 					<p className="eyebrow">DISCOVER THE ROUTES</p>
@@ -22,8 +27,9 @@ export function RouteOptions() {
 					const Icon = isPartner ? Footprints : Users;
 					return (
 						<article
-							className="tile route-card"
+							className="tile route-card scroll-reveal"
 							id={`route-${route.id}`}
+							tabIndex={-1}
 							key={route.id}
 						>
 							<div>
@@ -49,11 +55,12 @@ export function RouteOptions() {
 									</ul>
 								</div>
 							</div>
-							<div>
+							<div className="route-card-footer">
 								{url ? (
 									<a
 										className={`button full ${isPartner ? "lime" : ""}`}
 										href={url}
+										rel="noopener"
 									>
 										{`Explore the ${isPartner ? "Partner" : "Connector"} route`}
 										<ArrowUpRight size={18} aria-hidden="true" />
@@ -87,7 +94,7 @@ const comparisonRows = [
 ] as const;
 function Comparison() {
 	const connectorDestination = site.links.connector ? (
-		<a href={site.links.connector}>
+		<a href={site.links.connector} rel="noopener">
 			Review Connector details <ArrowUpRight size={14} aria-hidden="true" />
 		</a>
 	) : (
@@ -95,8 +102,9 @@ function Comparison() {
 	);
 	return (
 		<section
-			className="tile comparison"
+			className="tile comparison scroll-reveal"
 			id="compare-routes"
+			tabIndex={-1}
 			aria-labelledby="comparison-title"
 		>
 			<div className="tile-heading">
@@ -128,7 +136,7 @@ function Comparison() {
 					<tr>
 						<th scope="row">Where to continue</th>
 						<td>
-							<a href={site.links.partner}>
+							<a href={site.links.partner} rel="noopener">
 								UW registration <ArrowUpRight size={14} aria-hidden="true" />
 							</a>
 						</td>
@@ -151,7 +159,9 @@ function Comparison() {
 								<dt>Where to continue</dt>
 								<dd>
 									{index === 0 ? (
-										<a href={site.links.partner}>UW registration ↗</a>
+										<a href={site.links.partner} rel="noopener">
+											UW registration ↗
+										</a>
 									) : (
 										connectorDestination
 									)}
