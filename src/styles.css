@@ -742,58 +742,75 @@ html:has(.mobile-menu-dialog[open]) {
 }
 
 /* ==========================================================================
-   6. HERO BENTO SECTION
+   6. OPPORTUNITY HERO
    ========================================================================== */
 .hero {
 	display: grid;
-	grid-template-columns: 7fr 5fr;
-	align-items: stretch;
-	gap: 1.5rem;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	border: var(--border-ink);
+	border-radius: 12px;
+	overflow: clip;
+	background: var(--paper);
+	box-shadow: var(--shadow-lg);
+	margin-block-end: clamp(2rem, 4vw, 3.5rem);
 }
 
 .hero-main {
-	padding: 2.5rem;
-	box-shadow: var(--shadow-lg);
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
+	padding: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.hero h1 {
+	margin-block: 0 1.5rem;
+	font-size: clamp(2.75rem, 1rem + 5vw, 6rem);
+	line-height: 1;
+	letter-spacing: -0.065em;
+}
+
+.hero h1 span {
+	background-image: linear-gradient(
+		transparent 55%,
+		var(--lime) 55% 88%,
+		transparent 88%
+	);
+	box-decoration-break: clone;
 }
 
 .hero-description {
+	max-inline-size: 44ch;
+	margin-block-end: 1.75rem;
 	font-size: var(--text-md);
-	line-height: 1.65;
 }
 
-.hero-bottom {
-	border-block-start: 2px solid rgba(26, 26, 26, 0.2);
-	margin-block-start: 2.5rem;
-	padding-block-start: 1.5rem;
-}
-
-.actions {
+.hero-actions {
 	display: flex;
 	flex-wrap: wrap;
-	flex-wrap: balance;
 	gap: 0.875rem;
 }
 
-.compare-link {
-	margin-block-start: 1.125rem;
+.hero-compare {
+	margin-block: 1.125rem 0.875rem;
 }
 
-.hero-bottom .fine {
-	margin-block-start: 0.9375rem;
+.hero .inline-note {
+	color: var(--muted);
 }
 
-.hero-side {
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
+.hero-image {
+	position: relative;
+	border-inline-start: var(--border-ink);
+	background: var(--lime);
 }
 
-.flow-tile {
-	flex: 1;
-	padding: 1.5rem;
+.hero-image img {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	inline-size: calc(100% - 0.75rem);
+	block-size: 100%;
+	object-fit: cover;
+	object-position: center 43%;
+	filter: grayscale(1) contrast(1.08);
+	border-inline-start: var(--border-ink);
 }
 
 .tile-heading {
@@ -806,116 +823,8 @@ html:has(.mobile-menu-dialog[open]) {
 	margin-block-end: 1.125rem;
 }
 
-.tile-heading h2 {
-	font-size: var(--text-lg);
-	margin: 0;
-	letter-spacing: -0.02em;
-}
-
-/* Interactive Route Flow Mini-Cards */
-.route-flow {
-	display: block;
-	text-decoration: none;
-	background: rgba(243, 246, 216, 0.9);
-	border: var(--border-ink);
-	border-radius: 8px;
-	padding: 0.875rem;
-	margin-block-end: 0.875rem;
-	box-shadow: var(--shadow-sm);
-	transition: background-color 0.15s ease;
-
-	@media (prefers-reduced-motion: no-preference) {
-		transition:
-			transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
-			box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1),
-			background-color 0.15s ease;
-
-		&:hover {
-			transform: translate(-1.5px, -1.5px);
-			box-shadow: 3.5px 3.5px 0 var(--ink);
-		}
-
-		&:active {
-			transform: translate(1px, 1px);
-			box-shadow: 1px 1px 0 var(--ink);
-		}
-	}
-}
-
-.route-flow.neutral {
-	background: rgba(247, 247, 240, 0.9);
-}
-
-.flow-label {
-	font-size: var(--text-base);
-	margin-block-end: 0.375rem;
-}
-
-.route-flow p {
-	font-size: var(--text-sm);
-	margin-block: 0 0.625rem;
-	line-height: 1.5;
-	color: var(--muted);
-}
-
-.flow-path {
-	display: flex;
-	align-items: safe center;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	font-size: var(--text-xs);
-	font-weight: 650;
-}
-
-.flow-path span {
-	border: 1.5px solid var(--ink);
-	border-radius: 4px;
-	padding-block: 0.3125rem;
-	padding-inline: 0.625rem;
-	background: white;
-}
-
-.flow-path span.lime {
-	background: var(--lime);
-}
-
-.flow-note {
-	font-size: var(--text-xs);
-	color: var(--muted);
-	padding-block-start: 0.5rem;
-	border-block-start: 1px solid var(--border-subtle);
-}
-
-.pathfinder {
-	padding: 1.5rem;
-}
-
-.pathfinder h2 {
-	font-size: var(--text-xl);
-	margin-block: 0.875rem 0.625rem;
-}
-
-.pathfinder p {
-	font-size: var(--text-base);
-}
-
-.pathfinder .text-link {
-	color: var(--lime);
-}
-
-.pathfinder .fine {
-	font-size: var(--text-xs);
-	margin-block-start: 0.75rem;
-}
-
-.pathfinder-link {
-	border-block-start: 1px solid rgba(255, 255, 255, 0.2);
-	padding-block-start: 1rem;
-	margin-block-start: 1.125rem;
-}
-
 /* ==========================================================================
-   7. EDITORIAL INTRO & ROUTE OPTIONS (with CSS Subgrid)
+   7. EDITORIAL PAGES & ROUTE OPTIONS (with CSS Subgrid)
    ========================================================================== */
 .editorial {
 	padding-block: 0.75rem;
@@ -952,12 +861,12 @@ html:has(.mobile-menu-dialog[open]) {
 }
 
 .section-heading.ruled {
-	display: flex;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 1.75rem;
 	border-block-end: var(--border-ink);
-	padding-block-end: 1.5rem;
+	padding-block-end: 0.875rem;
+}
+
+.section-heading.ruled h2 {
+	margin-block-end: 0;
 }
 
 /* Subgrid-powered paired route cards for aligned headers & footers */
@@ -1063,6 +972,10 @@ html:has(.mobile-menu-dialog[open]) {
 	margin-block-start: 2.5rem;
 	padding: 1.75rem;
 	scroll-margin-top: 6.5rem;
+}
+
+.comparison > .text-link {
+	margin-block-start: 1.25rem;
 }
 
 .comparison .tile-heading h3 {
@@ -1211,7 +1124,10 @@ tr:last-child td {
 
 .registration-note p:not(.eyebrow) {
 	font-size: var(--text-base);
-	color: var(--muted);
+}
+
+.registration-note .icon-box {
+	color: var(--ink);
 }
 
 .backlink-tile {
@@ -1537,9 +1453,6 @@ tr:last-child td {
 /* ==========================================================================
    13. ATMOSPHERIC BENTO TEXTURES
    ========================================================================== */
-.hero-main::before,
-.flow-tile::before,
-.pathfinder::before,
 .commercial::before,
 .closing::before {
 	content: "";
@@ -1550,46 +1463,6 @@ tr:last-child td {
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
-}
-
-.hero-main::before {
-	background-image:
-		linear-gradient(
-			112deg,
-			var(--lime) 38%,
-			rgba(197, 210, 0, 0.84) 68%,
-			rgba(197, 210, 0, 0.66) 100%
-		),
-		url("/images/bg-london-houses.jpg");
-	background-position: right 35%;
-	filter: grayscale(100%) contrast(1.08);
-	mix-blend-mode: multiply;
-	opacity: 0.38;
-}
-
-.flow-tile::before {
-	background-image:
-		linear-gradient(
-			155deg,
-			rgba(255, 255, 255, 0.96) 45%,
-			rgba(243, 246, 216, 0.82) 100%
-		),
-		radial-gradient(rgba(26, 26, 26, 0.08) 1px, transparent 1px);
-	background-size: 100% 100%, 16px 16px;
-}
-
-.pathfinder::before {
-	background-image:
-		linear-gradient(
-			115deg,
-			#151715 35%,
-			rgba(21, 23, 21, 0.82) 72%,
-			rgba(21, 23, 21, 0.65) 100%
-		),
-		url("/images/bg-uk-street.jpg");
-	background-position: center 40%;
-	filter: grayscale(100%) contrast(1.15);
-	opacity: 0.42;
 }
 
 .commercial::before {
@@ -1632,12 +1505,6 @@ tr:last-child td {
 	.menu-toggle {
 		display: flex;
 	}
-	.hero-main {
-		padding: 1.875rem;
-	}
-	.hero {
-		grid-template-columns: 6fr 5fr;
-	}
 	.commercial {
 		flex-direction: column;
 		align-items: flex-start;
@@ -1676,40 +1543,31 @@ tr:last-child td {
 		scroll-margin-top: 5.5rem;
 	}
 	.hero {
-		grid-template-columns: 1fr;
-		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr);
+		margin-block-end: 2rem;
 	}
 	.hero-main {
-		padding: 1.5rem;
+		padding: clamp(1.25rem, 5vw, 2rem);
 	}
-	.hero-bottom {
-		margin-block-start: 1.75rem;
-		padding-block-start: 1.375rem;
+	.hero h1 {
+		font-size: clamp(2.125rem, 0.75rem + 8vw, 4.5rem);
+		margin-block-end: 1.125rem;
 	}
-	.actions {
+	.hero-description {
+		margin-block-end: 1.25rem;
+		font-size: var(--text-base);
+	}
+	.hero-actions {
 		flex-direction: column;
-		gap: 0.875rem;
+		gap: 0.75rem;
 	}
-	.actions .button {
-		inline-size: 100%;
-	}
-	.hero-side {
-		gap: 1.25rem;
-	}
-	.hero .tile-heading {
-		align-items: flex-start;
-	}
-	.flow-tile,
-	.pathfinder {
-		padding: 1.375rem;
+	.hero-image {
+		aspect-ratio: 2.45;
+		border-inline-start: 0;
+		border-block-start: var(--border-ink);
 	}
 	.editorial > div {
 		padding-inline-start: 1.25rem;
-	}
-	.section-heading.ruled {
-		align-items: flex-start;
-		flex-direction: column;
-		gap: 1.125rem;
 	}
 	.pair,
 	.steps,

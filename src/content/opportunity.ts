@@ -4,14 +4,14 @@ export const routes = [
 		number: "01",
 		title: "Business Growth Partner",
 		description:
-			"Interested in developing a new business opportunity? Take a closer look at the Partner route.",
+			"Interested in building a side business by helping households explore ways to save on their bills? See what the Partner route involves.",
 	},
 	{
 		id: "connector",
 		number: "02",
 		title: "Business Growth Connector",
 		description:
-			"Interested in making introductions through your network? Take a closer look at the Connector route.",
+			"Know people who might benefit from a conversation? Explore making introductions through your network.",
 	},
 ] as const;
 export const reviewItems = [

@@ -41,7 +41,7 @@ export function HowItWorks() {
 				})}
 			</div>
 			<div className="info-grid">
-				<div className="tile pale registration-note scroll-reveal">
+				<div className="tile dark registration-note scroll-reveal">
 					<div>
 						<p className="eyebrow">REGISTRATION</p>
 						<h3>Your registration stays with UW.</h3>
@@ -107,7 +107,7 @@ export function ClosingCallToAction() {
 			<h2 id="closing-title">Ready to explore what comes next?</h2>
 			<p>Compare the routes and take your next step when you’re ready.</p>
 			<div className="closing-actions">
-				<a className="button lime" href="#routes">
+				<a className="button lime" href="#compare-routes">
 					Choose your route <ArrowRight size={18} aria-hidden="true" />
 				</a>
 				<p className="fine">

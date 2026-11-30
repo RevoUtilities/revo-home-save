@@ -1,4 +1,10 @@
-import { ArrowUpRight, Check, Footprints, Users } from "lucide-react";
+import {
+	ArrowDown,
+	ArrowUpRight,
+	Check,
+	Footprints,
+	Users,
+} from "lucide-react";
 import { site } from "../../config/site";
 import { reviewItems, routes } from "../../content/opportunity";
 export function RouteOptions() {
@@ -10,15 +16,7 @@ export function RouteOptions() {
 			aria-labelledby="routes-title"
 		>
 			<div className="section-heading ruled">
-				<div>
-					<p className="eyebrow">DISCOVER THE ROUTES</p>
-					<h2 id="routes-title">Which route would you like to explore?</h2>
-					<p>
-						Start with the route that interests you. Review the
-						responsibilities, requirements and current terms before joining.
-					</p>
-				</div>
-				<span className="micro-label outlined">TWO ROUTES TO EXPLORE</span>
+				<h2 id="routes-title">Choose your route</h2>
 			</div>
 			<div className="pair">
 				{routes.map((route) => {
@@ -83,7 +81,7 @@ export function RouteOptions() {
 const comparisonRows = [
 	[
 		"Explore this route",
-		"Developing a new business opportunity",
+		"Exploring a side business helping households look for savings",
 		"Making introductions through your network",
 	],
 	[
@@ -171,6 +169,9 @@ function Comparison() {
 					</article>
 				))}
 			</div>
+			<a className="text-link" href="#how-it-works">
+				See what happens next <ArrowDown size={18} aria-hidden="true" />
+			</a>
 		</section>
 	);
 }
