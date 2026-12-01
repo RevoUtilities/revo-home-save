@@ -40,6 +40,10 @@ export const faqs = [
 		"Review the responsibilities, requirements and current terms for the route that interests you. Take time to understand the opportunity before deciding.",
 	],
 	[
+		"What support does REVO provide?",
+		"You’ll have ongoing support throughout your business journey. This includes access to training, monthly invitations to regional events and exclusive access to national events.",
+	],
+	[
 		"Where do I register?",
 		"Use the Partner or Connector button to continue to the relevant page on UW’s website.",
 	],
