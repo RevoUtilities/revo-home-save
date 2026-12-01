@@ -26,7 +26,7 @@ export const steps = [
 	],
 	[
 		"Take your first step",
-		"Register on Ryan’s UW page to become a Partner, or email him to get started as a Connector.",
+		"Follow the link for your chosen route to get started on Ryan’s UW page.",
 	],
 ] as const;
 
@@ -41,11 +41,11 @@ export const faqs = [
 	],
 	[
 		"Where do I register?",
-		"Partner registration takes place on UW’s website. Use the Partner route link to review the information and continue there.",
+		"Use the Partner or Connector button to continue to the relevant page on UW’s website.",
 	],
 	[
 		"Will I submit my details on this website?",
-		"Partner registration takes place on UW’s website. For a Connector enquiry, the email button opens a draft in your own mail app for you to review and send.",
+		"You enter your registration details on UW’s website. If you have a question, you can email Ryan directly.",
 	],
 	[
 		"Can I explore a business utilities partnership instead?",

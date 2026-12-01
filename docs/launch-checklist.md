@@ -1,7 +1,7 @@
 # Launch checklist
 - Stitch design integrated; review the finished layout with the owner. See docs/stitch-integration.md for content corrections.
 - Confirm the operator identity, final brand, UW relationship wording, programme descriptions and personal referral attribution.
-- Check that the Partner button leads to Ryan’s UW join page and the Connector button opens the enquiry email to Ryan.
+- Check that the Partner button leads to Ryan’s UW join page and the Connector button leads to his UW Connector page.
 - Complete Privacy and Accessibility pages, add a real accessibility contact and review hosting/logging disclosures.
 - Set VITE_SITE_URL to the final HTTPS origin. Leave VITE_SITE_INDEXABLE=false until launch approval; only then set true for production. Preview builds remain noindex via VERCEL_ENV.
 - Replace the starter social image and favicon if branding changes.

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "../../config/site";
 import { routes } from "../../content/opportunity";
 
@@ -16,7 +16,6 @@ export function RouteOptions() {
 			<div className="route-spread">
 				{routes.map((route) => {
 					const isPartner = route.id === "partner";
-					const Icon = isPartner ? ArrowUpRight : Mail;
 					return (
 						<article
 							key={route.id}
@@ -35,17 +34,31 @@ export function RouteOptions() {
 								/>
 							</div>
 							<p className="route-description">{route.description}</p>
+							{isPartner && (
+								<a
+									className="text-link mb-5 self-start"
+									href={site.links.partnerVideo}
+								>
+									Watch how you earn as a UW Partner{" "}
+									<ArrowUpRight size={16} aria-hidden="true" />
+								</a>
+							)}
 							<div className="route-action">
 								<a className="button" href={site.links[route.id]}>
-									{isPartner
-										? "Join as a Partner"
-										: "Email Ryan about connecting"}
-									<Icon size={18} aria-hidden="true" />
+									{isPartner ? "Join as a Partner" : "Join as a Connector"}
+									<ArrowUpRight size={18} aria-hidden="true" />
 								</a>
 								<p>
-									{isPartner
-										? "Registration on UW’s website"
-										: site.connectorEmail}
+									{isPartner ? (
+										"Registration on UW’s website"
+									) : (
+										<a
+											className="underline"
+											href={`mailto:${site.contactEmail}`}
+										>
+											{site.contactEmail}
+										</a>
+									)}
 								</p>
 							</div>
 						</article>
@@ -82,7 +95,7 @@ export function RouteOptions() {
 							<td>Introduce people</td>
 							<td>
 								<a href={site.links.connector}>
-									Email Ryan <Mail size={15} aria-hidden="true" />
+									Join with UW <ArrowUpRight size={15} aria-hidden="true" />
 								</a>
 							</td>
 						</tr>
