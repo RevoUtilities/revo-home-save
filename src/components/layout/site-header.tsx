@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "../../config/site";
 import { Brand } from "./brand";
 
+const routeOptionsHref = "/#routes";
+
 const navigation = [
 	["The opportunity", "opportunity"],
 	["Choose your route", "routes"],
@@ -230,7 +232,7 @@ export function SiteHeader() {
 				<nav ref={navRef} aria-label="Main navigation" className="desktop-nav">
 					<div className="nav-section-links">
 						{navigation.map(([label, id]) => (
-							<a key={id} href={`#${id}`} data-section-link={id}>
+							<a key={id} href={`/#${id}`} data-section-link={id}>
 								{label}
 							</a>
 						))}
@@ -239,8 +241,8 @@ export function SiteHeader() {
 						REVO Utilities <ArrowUpRight size={15} aria-hidden="true" />
 					</a>
 				</nav>
-				<a className="button lime header-cta" href="#routes">
-					Explore the opportunity
+				<a className="button lime header-cta" href={routeOptionsHref}>
+					Choose your route
 				</a>
 				<button
 					ref={toggle}
@@ -296,9 +298,9 @@ export function SiteHeader() {
 							{navigation.map(([label, id], index) => (
 								<a
 									key={id}
-									href={`#${id}`}
+									href={`/#${id}`}
 									className="mobile-nav-item"
-									onClick={closeMenu}
+									onClick={() => dialogRef.current?.close()}
 								>
 									<span className="mobile-nav-num">0{index + 1}</span>
 									<span className="mobile-nav-label">{label}</span>
@@ -306,15 +308,13 @@ export function SiteHeader() {
 								</a>
 							))}
 						</div>
-						<Link
+						<a
 							className="button lime full mobile-menu-cta"
-							to="/"
-							hash="routes"
-							onClick={closeMenu}
+							href={routeOptionsHref}
+							onClick={() => dialogRef.current?.close()}
 						>
-							Explore the opportunity{" "}
-							<ArrowRight size={18} aria-hidden="true" />
-						</Link>
+							Choose your route <ArrowRight size={18} aria-hidden="true" />
+						</a>
 					</nav>
 
 					<div className="mobile-menu-footer">

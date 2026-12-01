@@ -1,4 +1,4 @@
-import { ArrowUpRight, LockKeyhole } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { site } from "../../config/site";
 import { steps } from "../../content/opportunity";
 
@@ -25,12 +25,15 @@ export function HowItWorks() {
 				))}
 			</ol>
 			<div className="registration-note">
-				<LockKeyhole size={21} aria-hidden="true" />
+				<MessageCircle size={21} aria-hidden="true" />
 				<div>
-					<h3>Your registration stays with UW.</h3>
+					<h3>Support after you join</h3>
 					<p>
-						You enter your Partner registration details directly on UW’s
-						website.
+						Once you’ve registered with UW, REVO will support you throughout
+						your business journey.{" "}
+						<a className="underline" href="#routes">
+							Your options
+						</a>
 					</p>
 				</div>
 			</div>
