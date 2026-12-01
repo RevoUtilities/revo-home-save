@@ -1,41 +1,35 @@
 export const routes = [
 	{
 		id: "partner",
-		number: "01",
+		name: "Partner",
 		title: "Business Growth Partner",
 		description:
-			"Interested in building a side business by helping households explore ways to save on their bills? See what the Partner route involves.",
+			"Build a side business helping households explore ways to save on their bills.",
 	},
 	{
 		id: "connector",
-		number: "02",
+		name: "Connector",
 		title: "Business Growth Connector",
 		description:
-			"Know people who might benefit from a conversation? Explore making introductions through your network.",
+			"Introduce people in your network who would welcome a conversation about their household bills.",
 	},
 ] as const;
-export const reviewItems = [
-	"Understand the responsibilities",
-	"Review the requirements",
-	"Check the current terms",
-] as const;
+
 export const steps = [
 	[
-		"Explore your options",
-		"Read about the routes and consider what interests you.",
-		"Explore at your own pace",
+		"Choose how to get involved",
+		"Think about whether you’d like to work with households yourself or introduce someone you know.",
 	],
 	[
 		"Review the details",
-		"Check the current opportunity information, responsibilities and terms.",
-		"Review before deciding",
+		"Read the responsibilities, requirements and current terms. If you’re considering the Connector route, you can ask Ryan your questions by email.",
 	],
 	[
-		"Continue to registration",
-		"When you’re ready, follow the relevant approved link to complete the next steps externally.",
-		"Registration is external",
+		"Take your first step",
+		"Register on Ryan’s UW page to become a Partner, or email him to get started as a Connector.",
 	],
 ] as const;
+
 export const faqs = [
 	[
 		"Who is this website for?",
@@ -51,7 +45,7 @@ export const faqs = [
 	],
 	[
 		"Will I submit my details on this website?",
-		"There is no registration or contact form here. Any details you choose to submit are entered on the external website you visit and handled under that website’s privacy information.",
+		"Partner registration takes place on UW’s website. For a Connector enquiry, the email button opens a draft in your own mail app for you to review and send.",
 	],
 	[
 		"Can I explore a business utilities partnership instead?",

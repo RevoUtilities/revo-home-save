@@ -14,7 +14,16 @@ function productionOrigin(value: string | undefined) {
 	}
 	return url.origin;
 }
+const connectorEmail = "ryan@revo-utilities.com";
+const connectorSubject = encodeURIComponent(
+	"REVO Home Save – Connector enquiry",
+);
+const connectorBody = encodeURIComponent(
+	"Hi Ryan,\r\n\r\nI saw the Business Growth Connector opportunity on REVO Home Save. I’m interested in introducing people through my network. Could you let me know how it works and how I can get started?\r\n\r\nThanks,",
+);
+
 export const site = {
+	connectorEmail,
 	name: "REVO Home Save",
 	description:
 		"Explore the Business Growth Partner and Business Growth Connector routes with REVO Home Save.",
@@ -25,9 +34,9 @@ export const site = {
 		(!import.meta.env.VERCEL_ENV ||
 			import.meta.env.VERCEL_ENV === "production"),
 	links: {
-		partner:
-			import.meta.env.VITE_UW_PARTNER_URL || "https://uw.co.uk/partner/join/",
-		connector: import.meta.env.VITE_UW_CONNECTOR_URL || undefined,
+		partner: "https://uw.partners/ryan.hughesfrancis/join",
+		connector: `mailto:${connectorEmail}?subject=${connectorSubject}&body=${connectorBody}`,
+		social: "https://linktr.ee/REVOHomeSave",
 		revo: "https://www.revo-utilities.com/",
 		subBroker: "https://www.revo-utilities.com/partners/sub-brokers",
 	},

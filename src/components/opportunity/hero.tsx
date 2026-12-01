@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowRight, Info } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Info, Mail } from "lucide-react";
+import { site } from "../../config/site";
 
 export function Hero() {
 	return (
@@ -19,11 +20,11 @@ export function Hero() {
 					side business to making introductions through your network.
 				</p>
 				<div className="hero-actions">
-					<a className="button lime" href="#route-partner">
-						Explore Partner <ArrowDown size={18} aria-hidden="true" />
+					<a className="button lime" href={site.links.partner}>
+						Join as a Partner <ArrowUpRight size={18} aria-hidden="true" />
 					</a>
-					<a className="button" href="#route-connector">
-						Explore Connector <ArrowDown size={18} aria-hidden="true" />
+					<a className="button" href={site.links.connector}>
+						Email Ryan about connecting <Mail size={18} aria-hidden="true" />
 					</a>
 				</div>
 				<a className="text-link hero-compare" href="#compare-routes">

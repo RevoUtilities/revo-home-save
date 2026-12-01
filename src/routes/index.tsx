@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Faq } from "../components/opportunity/faq";
 import { Hero } from "../components/opportunity/hero";
 import {
-	ClosingCallToAction,
 	CommercialLink,
 	HowItWorks,
 } from "../components/opportunity/how-it-works";
@@ -33,7 +32,6 @@ function Home() {
 			<HowItWorks />
 			<CommercialLink />
 			<Faq />
-			<ClosingCallToAction />
 		</>
 	);
 }
