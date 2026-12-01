@@ -1,4 +1,4 @@
-import { site } from "../config/site";
+import { publicPages, site } from "../config/site";
 import { faqs, routes } from "../content/opportunity";
 
 export function seo(
@@ -9,7 +9,7 @@ export function seo(
 ) {
 	const canonical = site.url ? new URL(path, site.url).href : undefined;
 	const image = site.url
-		? new URL("/images/og-default.png", site.url).href
+		? new URL("/images/revo-share.png", site.url).href
 		: undefined;
 	return {
 		meta: [
@@ -31,9 +31,13 @@ export function seo(
 			...(image
 				? [
 						{ property: "og:image", content: image },
+						{ property: "og:image:width", content: "1200" },
+						{ property: "og:image:height", content: "630" },
+						{ property: "og:image:type", content: "image/png" },
 						{
 							property: "og:image:alt",
-							content: "REVO Home Save — Explore your next opportunity",
+							content:
+								"REVO Home Save. Extra income? Start here. Explore the UW Partner and Connector opportunities.",
 						},
 					]
 				: []),
@@ -67,7 +71,7 @@ export function homeStructuredData() {
 							isPartOf: { "@id": `${baseUrl}/#website` },
 						}
 					: {}),
-				name: "REVO Home Save | Explore your next opportunity",
+				name: publicPages[0].title,
 				description: site.description,
 				inLanguage: "en-GB",
 				about: routes.map((route) => ({

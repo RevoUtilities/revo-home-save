@@ -19,9 +19,14 @@ export const Route = createRootRoute({
 		links: [
 			{ rel: "stylesheet", href: appCss },
 			{
+				rel: "apple-touch-icon",
+				sizes: "180x180",
+				href: "/apple-touch-icon.png",
+			},
+			{
 				rel: "icon",
 				type: "image/svg+xml",
-				href: "/favicon.svg?v=revo-house-3",
+				href: "/favicon.svg?v=revo-step",
 			},
 		],
 	}),

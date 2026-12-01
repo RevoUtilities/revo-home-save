@@ -37,7 +37,7 @@ export const site = {
 export const publicPages = [
 	{
 		path: "/",
-		title: "REVO Home Save | Explore your next opportunity",
+		title: "UW Partner and Connector Opportunities | REVO Home Save",
 		description: site.description,
 	},
 ];
