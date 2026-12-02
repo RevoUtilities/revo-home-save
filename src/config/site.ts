@@ -18,7 +18,7 @@ export const site = {
 	contactEmail: "ryan.hughesfrancis@uw.partners",
 	name: "REVO Home Save",
 	description:
-		"Explore the Business Growth Partner and Business Growth Connector routes with REVO Home Save.",
+		"Compare the UW Partner and Connector routes with REVO Home Save. Hear from Partners, explore household savings and see what support you’ll get when you join.",
 	url: productionOrigin(configuredUrl),
 	indexable:
 		import.meta.env.VITE_SITE_INDEXABLE === "true" &&
