@@ -32,6 +32,12 @@ export const Route = createFileRoute("/privacy")({
 				share. He uses them to respond to your enquiry and follow up on the
 				opportunity you asked about.
 			</p>
+			<h2>Watching videos</h2>
+			<p>
+				Video previews are hosted on this site. When you press play or select a
+				story, the YouTube player loads and your browser connects to YouTube to
+				stream the video.
+			</p>
 			<h2>When you leave this site</h2>
 			<p>
 				Both joining buttons take you to UW. You give your registration details

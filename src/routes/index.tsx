@@ -6,6 +6,7 @@ import {
 	HowItWorks,
 } from "../components/opportunity/how-it-works";
 import { RouteOptions } from "../components/opportunity/route-options";
+import { VideoStories } from "../components/opportunity/video-stories";
 import { publicPages, site } from "../config/site";
 import { homeStructuredData, seo } from "../lib/seo";
 
@@ -30,6 +31,7 @@ function Home() {
 			<Hero />
 			<RouteOptions />
 			<HowItWorks />
+			<VideoStories />
 			<CommercialLink />
 			<Faq />
 		</>

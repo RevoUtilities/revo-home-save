@@ -26,6 +26,8 @@ export const site = {
 		(!import.meta.env.VERCEL_ENV ||
 			import.meta.env.VERCEL_ENV === "production"),
 	links: {
+		youtubeEmbed: "https://www.youtube-nocookie.com/embed",
+		youtubeWatch: "https://www.youtube.com/watch?v=",
 		partnerVideo: "https://earnuw.co.uk/?video=how_you_earn",
 		partner: "https://uw.partners/ryan.hughesfrancis/join",
 		connector: "https://uw.co.uk/partner/portal/v2/connectors/AE0319",
