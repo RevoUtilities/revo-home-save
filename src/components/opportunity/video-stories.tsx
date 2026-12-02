@@ -3,8 +3,8 @@ import { useState } from "react";
 import { site } from "../../config/site";
 
 const partnerStories = [
-	{ id: "QFW_QRQEFNE", title: "Meet UW Partners in the service industry" },
-	{ id: "TDiuwsJj7ns", title: "How UW changed life for young Partners" },
+	{ id: "QFW_QRQEFNE", title: "Meet Partners in the service industry" },
+	{ id: "TDiuwsJj7ns", title: "How life changed for young Partners" },
 	{ id: "1ejgzwh0lKc", title: "Young people getting ahead" },
 ];
 const savingsStories = [

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { site } from "../../config/site";
 import { routes } from "../../content/opportunity";
 
@@ -37,10 +37,10 @@ export function RouteOptions() {
 							{isPartner && (
 								<a
 									className="text-link mb-5 self-start"
-									href={site.links.partnerVideo}
+									href="#meet-the-partners"
 								>
 									Watch how you earn as a UW Partner{" "}
-									<ArrowUpRight size={16} aria-hidden="true" />
+									<ArrowDown size={16} aria-hidden="true" />
 								</a>
 							)}
 							<div className="route-action">
